@@ -40,6 +40,7 @@ export default function Navbar() {
           <Link key={link.name} href={link.href} onClick={() => setIsOpen(false)}>{link.name}</Link>
         ))}
       </div>
+      <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
     </nav>
   )
 }

@@ -1,37 +1,62 @@
 import { useState } from 'react'
 import Reveal from './Reveal'
 
+const WHATSAPP = 'https://wa.me/7667769909'
+const EMAIL = 'hello@unfoldagency.com'
+
 export default function Contact() {
+  const [form, setForm] = useState({ name: '', email: '', service: 'Content Shoot', message: '' })
   const [sent, setSent] = useState(false)
+
+  const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    const text = `New project enquiry\n\nName: ${form.name}\nEmail: ${form.email}\nService: ${form.service}\n\n${form.message}`
+    window.open(`${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer')
     setSent(true)
-    setTimeout(() => setSent(false), 3000)
+    setTimeout(() => setSent(false), 4000)
   }
 
   return (
     <section id="contact" className="section contact-section">
       <div className="container contact-inner">
         <Reveal x={-30}>
-          <h2>Let's Work Together</h2>
-          <p>Ready to unfold your brand's potential? Send us a message.</p>
+          <h2 data-wipe>Let&apos;s Work Together</h2>
+          <p>Ready to unfold your brand&apos;s potential? Send us a message.</p>
           <div className="contact-details">
-            <div className="contact-item"><span className="label">Email</span><span>hello@unfoldagency.com</span></div>
+            <div className="contact-item"><span className="label">Email</span><a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
             <div className="contact-item"><span className="label">Location</span><span>India</span></div>
           </div>
           <div className="socials">
-            <a href="#" className="social-link">Instagram</a>
-            <a href="#" className="social-link">LinkedIn</a>
+            <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="social-link">WhatsApp</a>
+            <a href={`mailto:${EMAIL}`} className="social-link">Email</a>
           </div>
         </Reveal>
         <Reveal x={30} delay={100}>
           <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="form-group"><label>Name</label><input type="text" placeholder="Your name" required /></div>
-            <div className="form-group"><label>Email</label><input type="email" placeholder="you@email.com" required /></div>
-            <div className="form-group"><label>Service</label><select><option>Content Shoot</option><option>Video Editing</option><option>Social Media Management</option><option>Full Package</option></select></div>
-            <div className="form-group"><label>Message</label><textarea rows="5" placeholder="Tell us about your project..." required /></div>
-            <button type="submit" className={`btn submit-btn ${sent ? 'sent' : ''}`}>{sent ? 'Message Sent!' : 'Send Message'}</button>
+            <div className="form-group">
+              <label htmlFor="contact-name">Name</label>
+              <input id="contact-name" name="name" type="text" placeholder="Your name" autoComplete="name" value={form.name} onChange={handleChange} required />
+            </div>
+            <div className="form-group">
+              <label htmlFor="contact-email">Email</label>
+              <input id="contact-email" name="email" type="email" placeholder="you@email.com" autoComplete="email" value={form.email} onChange={handleChange} required />
+            </div>
+            <div className="form-group">
+              <label htmlFor="contact-service">Service</label>
+              <select id="contact-service" name="service" value={form.service} onChange={handleChange}>
+                <option>Content Shoot</option>
+                <option>Video Editing</option>
+                <option>Social Media Management</option>
+                <option>Full Package</option>
+              </select>
+            </div>
+            <div className="form-group">
+              <label htmlFor="contact-message">Message</label>
+              <textarea id="contact-message" name="message" rows="5" placeholder="Tell us about your project..." value={form.message} onChange={handleChange} required />
+            </div>
+            <button type="submit" className={`btn submit-btn ${sent ? 'sent' : ''}`} data-magnetic aria-live="polite">{sent ? 'Opening WhatsApp…' : 'Send Message'}</button>
           </form>
         </Reveal>
       </div>

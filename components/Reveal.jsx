@@ -1,31 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 export default function Reveal({ children, delay = 0, className = '', x = 0, as: Tag = 'div' }) {
   const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true)
-          observer.disconnect()
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+    gsap.registerPlugin(ScrollTrigger)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const ctx = gsap.context(() => {
+      gsap.from(el, {
+        opacity: 0,
+        x,
+        y: 30,
+        duration: 0.85,
+        delay: delay / 1000,
+        ease: 'expo.out',
+        scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+      })
+    }, el)
+
+    return () => ctx.revert()
+  }, [delay, x])
 
   return (
-    <Tag
-      ref={ref}
-      className={`reveal ${visible ? 'reveal-active' : ''} ${className}`}
-      style={{ '--delay': `${delay}ms`, '--x': `${x}px` }}
-    >
+    <Tag ref={ref} className={className}>
       {children}
     </Tag>
   )

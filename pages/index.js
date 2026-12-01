@@ -8,6 +8,8 @@ import Footer from '../components/Footer'
 import WhatsAppFloat from '../components/WhatsAppFloat'
 import { useState } from 'react'
 import VideoLightbox from '../components/VideoLightbox'
+import MotionProvider from '../components/MotionProvider'
+import CursorFX from '../components/CursorFX'
 
 export default function Home() {
   const [video, setVideo] = useState(null)
@@ -18,6 +20,7 @@ export default function Home() {
 
   return (
     <div className="bg-black text-white">
+      <MotionProvider />
       <Navbar />
       <Hero />
       <Work openVideo={openVideo} />
@@ -26,6 +29,7 @@ export default function Home() {
       <Contact />
       <Footer />
       <WhatsAppFloat />
+      <CursorFX />
       {video && (
         <VideoLightbox
           isOpen
