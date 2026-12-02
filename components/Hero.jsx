@@ -1,8 +1,7 @@
 import { Fragment, useEffect, useState } from 'react'
 import Image from 'next/image'
-import { WORK_ITEMS } from '../data/content'
+import { WORK_ITEMS, SHIVA } from '../data/content'
 
-const LINES = ["We unfold your", "brand's story."]
 const TONES = ['red', 'yellow', 'cyan', 'blue']
 
 const pad = (value) => String(value).padStart(2, '0')
@@ -42,24 +41,33 @@ export default function Hero() {
             <span className="hero-timecode">{timecode}</span>
           </div>
           <h1 id="hero-heading">
-            {LINES.map((line) => {
-              const words = line.split(' ')
-              return (
-                <span className="hero-line" key={line}>
-                  {words.map((word, i) => (
-                    <Fragment key={`${word}-${i}`}>
-                      <span className="word-mask"><span className="hero-word">{word}</span></span>
-                      {i < words.length - 1 ? ' ' : null}
-                    </Fragment>
-                  ))}
-                </span>
-              )
-            })}
+            {SHIVA.heroHeadline.split('').map((char, i) => (
+              <Fragment key={i}>
+                <span className="word-mask"><span className="hero-word">{char}</span></span>
+              </Fragment>
+            ))}
           </h1>
-          <p className="hero-desc">Content shoot • Video editing • Social media management</p>
+          <p className="hero-desc">{SHIVA.heroSubhead}</p>
+          <p className="hero-bio">{SHIVA.heroBio}</p>
+          <div className="hero-stats">
+            {SHIVA.heroStats.map((stat) => (
+              <div key={stat.label} className="hero-stat">
+                <strong>{stat.value}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
           <div className="hero-actions">
-            <a href="#work" className="btn btn-primary" data-magnetic>View Work</a>
-            <a href="#contact" className="btn btn-ghost" data-magnetic>Start a Project</a>
+            {SHIVA.heroCTAs.map((cta, i) => (
+              <a
+                key={cta.label}
+                href={cta.href}
+                className={`btn ${cta.primary ? 'btn-primary' : 'btn-ghost'}`}
+                data-magnetic
+              >
+                {cta.label}
+              </a>
+            ))}
           </div>
           <div className="hero-bars" aria-hidden="true">
             <span /><span /><span /><span /><span />

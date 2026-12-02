@@ -98,9 +98,18 @@ h1, h2, h3 { font-family: var(--display); }
   width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter);
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
-.logo { display: inline-flex; align-items: center; }
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; }
 .logo img { display: block; width: 104px; height: auto; }
 .logo--ink img { filter: invert(1); }
+.logo-text {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-transform: uppercase;
+  line-height: 1;
+}
 .desktop-nav { display: none; }
 .mobile-toggle {
   display: inline-flex; align-items: center; justify-content: center;
@@ -200,6 +209,22 @@ h1, h2, h3 { font-family: var(--display); }
   max-width: 48ch; margin-bottom: 1.5rem;
 }
 .hero-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.7rem; max-width: 340px; }
+.hero-bio {
+  color: var(--muted); font-size: clamp(0.9rem, 3vw, 1.02rem);
+  line-height: 1.6; max-width: 48ch; margin-bottom: 1.4rem;
+}
+.hero-stats {
+  display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; margin-bottom: 1.6rem;
+}
+.hero-stat { min-width: 0; }
+.hero-stat strong {
+  font-family: var(--display); font-size: clamp(1.5rem, 6vw, 2.2rem);
+  font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--ink);
+}
+.hero-stat span {
+  font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin-top: 0.15rem;
+}
 .hero-bars { display: flex; gap: 4px; height: 10px; max-width: 280px; margin-top: 1.8rem; }
 .hero-bars span { flex: 1; background: var(--signal-red); }
 .hero-bars span:nth-child(2) { background: var(--signal-yellow); }
@@ -418,6 +443,15 @@ h1, h2, h3 { font-family: var(--display); }
   letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244, 239, 228, 0.68);
 }
 .about-board-head span:last-child { color: var(--signal-yellow); }
+
+/* ---------- Shiva: About profile image --- */
+.about-profile {
+  position: relative; overflow: hidden; border-radius: 16px;
+  border: 2px solid var(--ink); box-shadow: 12px 18px 50px rgba(18, 16, 13, 0.18);
+  aspect-ratio: 3 / 4; width: 100%;
+}
+.about-profile-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 .about-stats { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
 .stat {
   position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
@@ -566,6 +600,126 @@ h1, h2, h3 { font-family: var(--display); }
 
 .proposal-cta-copy { color: var(--muted); max-width: 52ch; margin-bottom: 1rem; }
 
+/* ---------- Shiva: Journey --- */
+.journey-section { background: var(--paper); }
+.journey-body { color: var(--muted); font-size: clamp(0.95rem, 3.6vw, 1.08rem); line-height: 1.7; max-width: 66ch; margin-bottom: 2rem; }
+
+/* ---------- Shiva: Content Creation --- */
+.content-section { background: var(--paper); }
+.pillar-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+.pillar-card {
+  position: relative; overflow: hidden; background: var(--paper-bright);
+  border: 2px solid var(--ink); border-radius: 14px; padding: 1.4rem 1.2rem;
+  display: flex; flex-direction: column; gap: 0.8rem;
+}
+.pillar-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
+  background: var(--pillar-color);
+}
+.pillar-signal {
+  position: absolute; top: 0; left: 0; z-index: 5; width: 100%; height: 6px;
+  background: var(--pillar-color); transform-origin: left center;
+}
+.pillar-card h3 {
+  font-family: var(--mono); font-size: 1rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
+}
+.pillar-card p { color: var(--ink); font-size: 0.94rem; line-height: 1.6; margin: 0; }
+
+/* ---------- Shiva: Featured Content --- */
+.featured-section { background: var(--paper); }
+.reel-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 1rem; }
+.reel-card {
+  position: relative; overflow: hidden; background: var(--ink);
+  border: 2px solid var(--ink); border-radius: 14px; padding: 1.1rem 1rem;
+  min-height: 80px; display: flex; align-items: center; justify-content: space-between;
+}
+.reel-views {
+  font-family: var(--mono); font-size: 1.1rem; font-weight: 800;
+  letter-spacing: -0.02em; color: var(--paper);
+}
+.reel-card-featured {
+  position: relative; overflow: hidden; background: var(--ink);
+  border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 12px 18px 50px rgba(18, 16, 13, 0.2);
+  aspect-ratio: 3 / 4; width: 100%; display: grid; place-items: center;
+}
+.reel-featured-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel-card-featured .reel-views {
+  position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
+  background: var(--signal-yellow); color: var(--ink);
+  padding: 0.45rem 0.9rem; border-radius: 6px;
+  font-family: var(--mono); font-size: 0.95rem; font-weight: 800;
+  box-shadow: 0 6px 14px rgba(18, 16, 13, 0.25);
+}
+
+/* ---------- Shiva: Performance --- */
+.performance-section { background: var(--signal-blue); color: var(--paper); }
+.performance-section .section-head { border-bottom-color: rgba(244, 239, 228, 0.34); }
+.performance-section .section-head p { color: rgba(244, 239, 228, 0.82); }
+.perf-metrics { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 1rem; }
+.perf-stat {
+  position: relative; overflow: hidden; background: var(--paper);
+  color: var(--ink); border-radius: 12px; padding: 1rem 0.9rem;
+}
+.perf-stat strong {
+  font-family: var(--display); font-size: clamp(1.7rem, 6vw, 2.2rem);
+  font-weight: 800; line-height: 1; letter-spacing: -0.04em;
+}
+.perf-stat span {
+  font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(18, 16, 13, 0.6); margin-top: 0.25rem;
+}
+.perf-note { color: rgba(244, 239, 228, 0.8); font-size: 0.9rem; margin-top: 1.4rem; max-width: 56ch; }
+.perf-distribution { margin-top: 2.5rem; }
+.perf-distribution h3 {
+  font-family: var(--mono); font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--paper); margin-bottom: 1rem;
+}
+.dist-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.dist-item {
+  display: flex; align-items: center; gap: 1rem; font-size: 0.94rem; color: var(--paper);
+}
+.dist-label { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(244, 239, 228, 0.6); min-width: 70px; }
+.dist-value { font-weight: 700; min-width: 110px; }
+.dist-bar {
+  flex: 1; height: 6px; border-radius: 3px; background: rgba(244, 239, 228, 0.18);
+  margin-left: 1rem;
+}
+.dist-bar::after {
+  content: ''; position: absolute; left: 0; top: 0; height: 100%;
+  border-radius: 3px; background: var(--dist-color); width: 60%;
+}
+
+/* ---------- Shiva: Brand Collaborations --- */
+.collab-section { background: var(--paper); }
+.collab-inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+.collab-copy { min-width: 0; }
+.collab-copy h2 { margin-bottom: 0.9rem; }
+.collab-copy p { color: var(--muted); font-size: clamp(0.95rem, 3.6vw, 1.04rem); margin-bottom: 1rem; max-width: 56ch; }
+.collab-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+.collab-item {
+  display: flex; align-items: center; gap: 0.85rem; padding: 0.8rem 1rem;
+  background: var(--paper-bright); border: 1px solid rgba(18, 16, 13, 0.2); border-radius: 10px;
+  color: var(--ink); font-size: 0.94rem;
+}
+.collab-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ---------- Shiva: Connect With Me --- */
+.connect-section { background: var(--paper); }
+.connect-inner { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
+.connect-copy { min-width: 0; }
+.connect-copy h2 { margin-bottom: 0.9rem; }
+.connect-copy p { color: var(--muted); font-size: clamp(0.95rem, 3.6vw, 1.04rem); margin-bottom: 1.4rem; max-width: 56ch; }
+.connect-contact { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+.connect-item {
+  display: flex; align-items: center; gap: 1rem; padding: 0.85rem 1rem;
+  background: var(--paper-bright); border: 1px solid rgba(18, 16, 13, 0.2); border-radius: 10px;
+}
+.connect-label { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--signal-red); min-width: 140px; }
+.connect-value { color: var(--ink); font-size: 0.94rem; overflow-wrap: anywhere; }
+.connect-value:hover { color: var(--signal-red); text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- WhatsApp ---------- */
 .whatsapp-float {
   position: fixed; bottom: calc(1rem + env(safe-area-inset-bottom)); right: 1rem; z-index: 90;
@@ -713,7 +867,7 @@ h1, h2, h3 { font-family: var(--display); }
   .hero-inner { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3.5rem; }
   .hero h1 { font-size: clamp(3.5rem, 7.2vw, 6rem); }
 
-  .about-grid { grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 3rem; }
+  .about-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(0, 0.9fr); gap: 3rem; }
   .contact-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 3.5rem; }
   .contact-form { padding: 1.8rem; }
   .service-status { display: inline; }

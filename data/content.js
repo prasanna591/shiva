@@ -1,5 +1,9 @@
 import { withBasePath } from '../lib/assets'
 
+// -------------------------------------------------------
+// Preserved existing agency data (UNFOLD) — never removed
+// -------------------------------------------------------
+
 const WORK_ITEMS_SOURCE = [
   { id: 1, title: 'Brand Film 01', category: 'Content Shoot', video: '/videos/compressed/6D8D7842-4C9C-4755-96A9-25EA524AAF2A.mp4', poster: '/videos/compressed/6D8D7842-4C9C-4755-96A9-25EA524AAF2A.webp' },
   { id: 2, title: 'Brand Film 02', category: 'Video Editing', video: '/videos/compressed/9C32C3CC-39D1-40D4-BCDC-2C577FAABE47.mp4', poster: '/videos/compressed/9C32C3CC-39D1-40D4-BCDC-2C577FAABE47.webp' },
@@ -36,3 +40,144 @@ export const SERVICES = [
     features: ['Content strategy', 'Daily posting', 'Community engagement', 'Analytics & reporting'],
   },
 ]
+
+// -------------------------------------------------------
+// New Shiva personal portfolio content
+// -------------------------------------------------------
+
+export const SHIVA = {
+  name: 'SHIVA!!!',
+  role: 'Digital Creator | Content Creator',
+  tagline: 'Creating moments. Connecting people. Reaching millions.',
+  heroHeadline: 'SHIVA!!!',
+  heroSubhead: 'Creating Content. Connecting People. Reaching Millions.',
+  heroBio:
+    'A digital creator who turns everyday moments, relatable experiences and creative ideas into content that entertains millions.',
+  heroStats: [
+    { label: 'Followers', value: '18.6K+' },
+    { label: 'Reel Views', value: '20Cr+' },
+    { label: '90-Day Views', value: '1.5M+' },
+  ],
+  heroCTAs: [
+    { label: 'Explore My Content', href: '#featured-content', primary: true },
+    { label: 'Collaborate With Me', href: '#brand-collaborations', primary: false },
+  ],
+  instagram: '@zhivahhhh',
+  instagramUrl: 'https://www.instagram.com/zhivahhhh/',
+  email: '[Contact Email – To Be Added]',
+  emailUrl: 'mailto:',
+  whatsapp: 'https://wa.me/917667769909',
+}
+
+export const SHIVA_ABOUT = {
+  heading: 'More Than Just Content. It&rsquo;s About Creating Moments.',
+  intro: "I'm Shiva, a digital creator passionate about creating entertaining and relatable content that connects with people.",
+  body1:
+    'From everyday experiences and friendships to humour, trends and creative storytelling, I enjoy transforming simple moments into content that people love watching and sharing.',
+  body2:
+    'What started as sharing content has grown into a digital presence reaching millions of viewers.',
+  body3:
+    'My approach is simple: Be creative, stay relatable and make every piece of content worth watching.',
+}
+
+export const SHIVA_JOURNEY = {
+  heading: 'From Posting Content to Reaching Millions',
+  intro: 'Every post is an opportunity to connect with someone new.',
+  body:
+    'Through consistency, creativity and understanding what audiences enjoy, I&rsquo;ve grown my Instagram presence and reached viewers far beyond my follower base.',
+  stats: [
+    { value: '20Cr+', label: 'Total cumulative Reel views' },
+    { value: '18.6K+', label: 'Instagram followers' },
+    { value: '796K+', label: 'Unique viewers in the last 90 days' },
+    { value: '1.58M+', label: 'Total Instagram views in the last 90 days' },
+    { value: '10.7M+', label: 'Highest individually visible Reel views' },
+  ],
+}
+
+export const SHIVA_CONTENT_PILLARS = [
+  {
+    title: 'Relatable Comedy',
+    body: 'Creating humorous content inspired by everyday situations, friendships and relationships.',
+  },
+  {
+    title: 'Entertainment & Trends',
+    body: 'Exploring trending ideas and transforming them into engaging short-form videos.',
+  },
+  {
+    title: 'Lifestyle & Personal Moments',
+    body: 'Sharing personal experiences, memorable moments and glimpses of everyday life.',
+  },
+  {
+    title: 'Gaming & Reactions',
+    body: 'Bringing entertainment through gaming moments, reactions and humorous situations.',
+  },
+]
+
+export const SHIVA_FEATURED = {
+  heading: 'Moments That Reached Millions',
+  intro: 'A collection of my most-viewed and favourite Instagram Reels.',
+  reels: [
+    { views: '10.7 Million Views' },
+    { views: '7.4 Million Views' },
+    { views: '4.2 Million Views' },
+    { views: '477K+ Views' },
+    { views: '129K+ Views' },
+  ],
+  cta: 'Watch on Instagram',
+  ctaUrl: 'https://www.instagram.com/zhivahhhh/',
+}
+
+export const SHIVA_PERFORMANCE = {
+  heading: 'Numbers That Tell the Story',
+  intro: 'My content reaches audiences beyond my existing community.',
+  subheading: '90-Day Instagram Performance',
+  metrics: [
+    { value: '1,581,361', label: 'total views' },
+    { value: '796,691', label: 'unique viewers' },
+    { value: '1,497,844', label: 'non-follower views' },
+    { value: '82,135', label: 'follower views' },
+  ],
+  distribution: [
+    { label: 'Reels', value: '1.5M views' },
+    { label: 'Stories', value: '49K views' },
+    { label: 'Posts', value: '23K views' },
+  ],
+  note:
+    'These figures demonstrate the reach and discovery potential of my short-form content.',
+}
+
+export const SHIVA_COLLABS = {
+  heading: "Let's Create Something People Remember.",
+  intro:
+    'Looking to connect your brand with an engaged digital audience?',
+  body:
+    'I am open to creative collaborations, promotional campaigns and brand partnerships that bring value to both brands and audiences.',
+  opportunities: [
+    'Instagram Reel promotions',
+    'Sponsored content',
+    'Product promotions',
+    'Brand awareness campaigns',
+    'Creative collaborations',
+  ],
+  cta: "Let's Collaborate",
+  ctaUrl: '#connect',
+}
+
+export const SHIVA_CONNECT = {
+  heading: 'Stay Connected. Stay Entertained.',
+  intro: 'Follow my journey and discover my latest content.',
+  cta: 'Follow on Instagram',
+  ctaUrl: 'https://www.instagram.com/zhivahhhh/',
+  emailLabel: 'For business enquiries and collaborations:',
+  email: '[Contact Email – To Be Added]',
+  emailUrl: 'mailto:',
+}
+
+// -------------------------------------------------------
+// Shiva personal images (added by user)
+// -------------------------------------------------------
+
+export const SHIVA_IMAGES = {
+  profile: withBasePath('/shiva-profile.jpg'),
+  featured: withBasePath('/unprofessional.jpg'),
+}

@@ -2,12 +2,16 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { withBasePath } from '../lib/assets'
+import { SHIVA } from '../data/content'
 
 const NAV_LINKS = [
-  { name: 'Work', href: '#work' },
-  { name: 'Services', href: '#services' },
-  { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about-me' },
+  { name: 'Journey', href: '#digital-journey' },
+  { name: 'Content', href: '#content-creation' },
+  { name: 'Featured', href: '#featured-content' },
+  { name: 'Collaborate', href: '#brand-collaborations' },
+  { name: 'Connect', href: '#connect-with-me' },
 ]
 
 export default function Navbar() {
@@ -40,14 +44,18 @@ export default function Navbar() {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary">
       <div className="nav-container">
-        <Link href="/" className="logo logo--ink" aria-label="UNFOLD home">
-          <Image src={withBasePath('/logo.png')} alt="" width={596} height={144} priority />
+        <Link href="/" className="logo" aria-label="SHIVA home">
+          <span className="logo-text">{SHIVA.name}</span>
         </Link>
         <div className="desktop-nav">
           {NAV_LINKS.map((link) => (
-            <a key={link.name} href={link.href}>{link.name}</a>
+            <a key={link.name} href={link.href}>
+              {link.name}
+            </a>
           ))}
-          <a href="#contact" className="nav-cta">Start a project</a>
+          <a href="#connect" className="nav-cta">
+            Connect
+          </a>
         </div>
         <button
           onClick={() => setIsOpen((open) => !open)}
@@ -66,9 +74,13 @@ export default function Navbar() {
       </div>
       <div id="mobile-menu" className={`mobile-menu ${isOpen ? 'open' : ''}`}>
         {NAV_LINKS.map((link) => (
-          <a key={link.name} href={link.href} onClick={() => setIsOpen(false)}>{link.name}</a>
+          <a key={link.name} href={link.href} onClick={() => setIsOpen(false)}>
+            {link.name}
+          </a>
         ))}
-        <a href="#contact" className="mobile-cta" onClick={() => setIsOpen(false)}>Start a project</a>
+        <a href="#connect" className="mobile-cta" onClick={() => setIsOpen(false)}>
+          Connect
+        </a>
       </div>
       <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
     </nav>
