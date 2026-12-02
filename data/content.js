@@ -1,4 +1,6 @@
-export const WORK_ITEMS = [
+import { withBasePath } from '../lib/assets'
+
+const WORK_ITEMS_SOURCE = [
   { id: 1, title: 'Brand Film 01', category: 'Content Shoot', video: '/videos/compressed/6D8D7842-4C9C-4755-96A9-25EA524AAF2A.mp4', poster: '/videos/compressed/6D8D7842-4C9C-4755-96A9-25EA524AAF2A.webp' },
   { id: 2, title: 'Brand Film 02', category: 'Video Editing', video: '/videos/compressed/9C32C3CC-39D1-40D4-BCDC-2C577FAABE47.mp4', poster: '/videos/compressed/9C32C3CC-39D1-40D4-BCDC-2C577FAABE47.webp' },
   { id: 3, title: 'Client Reel 01', category: 'Social Media Management', video: '/videos/compressed/64C59D8A-C224-4024-91EE-1DDD75961E81.mp4', poster: '/videos/compressed/64C59D8A-C224-4024-91EE-1DDD75961E81.webp' },
@@ -10,6 +12,12 @@ export const WORK_ITEMS = [
   { id: 9, title: 'Brand Story 01', category: 'Social Media Management', video: '/videos/compressed/D6B3B1FE-1569-4E77-BF4B-4E6F7C7304CC.mp4', poster: '/videos/compressed/D6B3B1FE-1569-4E77-BF4B-4E6F7C7304CC.webp' },
   { id: 10, title: 'Brand Story 02', category: 'Content Shoot', video: '/videos/compressed/FC4AC83A-2E48-43DA-A1A0-EB022DD0CEA8.mp4', poster: '/videos/compressed/FC4AC83A-2E48-43DA-A1A0-EB022DD0CEA8.webp' },
 ]
+
+export const WORK_ITEMS = WORK_ITEMS_SOURCE.map((item) => ({
+  ...item,
+  video: withBasePath(item.video),
+  poster: withBasePath(item.poster),
+}))
 
 export const SERVICES = [
   {

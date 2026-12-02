@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
+import { withBasePath } from '../lib/assets'
 
 const NAV_LINKS = [
   { name: 'Work', href: '#work' },
@@ -40,7 +41,7 @@ export default function Navbar() {
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary">
       <div className="nav-container">
         <Link href="/" className="logo" aria-label="UNFOLD home">
-          <Image src="/logo.png" alt="" width={596} height={144} priority />
+          <Image src={withBasePath('/logo.png')} alt="" width={596} height={144} priority />
         </Link>
         <div className="desktop-nav">
           {NAV_LINKS.map((link) => (
