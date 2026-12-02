@@ -94,25 +94,6 @@ export const SHIVA_JOURNEY = {
   ],
 }
 
-export const SHIVA_CONTENT_PILLARS = [
-  {
-    title: 'Relatable Comedy',
-    body: 'Creating humorous content inspired by everyday situations, friendships and relationships.',
-  },
-  {
-    title: 'Entertainment & Trends',
-    body: 'Exploring trending ideas and transforming them into engaging short-form videos.',
-  },
-  {
-    title: 'Lifestyle & Personal Moments',
-    body: 'Sharing personal experiences, memorable moments and glimpses of everyday life.',
-  },
-  {
-    title: 'Gaming & Reactions',
-    body: 'Bringing entertainment through gaming moments, reactions and humorous situations.',
-  },
-]
-
 export const SHIVA_FEATURED = {
   heading: 'Moments That Reached Millions',
   intro: 'A collection of my most-viewed and favourite Instagram Reels.',
@@ -174,10 +155,58 @@ export const SHIVA_CONNECT = {
 }
 
 // -------------------------------------------------------
+// Shiva pricing plans (restored)
+// -------------------------------------------------------
+
+export const SHIVA_PLANS = [
+  {
+    name: 'Starter Plan',
+    price: '₹12,000',
+    period: '/ month',
+    featured: false,
+    items: [
+      '1 Instagram Reel promotion',
+      '1 on-site shoot session',
+      'Professional video editing',
+      'Content planning',
+      'Captions and hashtags',
+    ],
+  },
+  {
+    name: 'Growth Plan',
+    price: '₹20,000',
+    period: '/ month',
+    featured: true,
+    items: [
+      '2 Instagram Reel promotions',
+      '2 on-site shoot sessions',
+      'Professional video editing',
+      'Content strategy and calendar',
+      'Captions, hashtags and posting',
+      'Monthly performance report',
+    ],
+  },
+  {
+    name: 'Premium Plan',
+    price: '₹30,000',
+    period: '/ month',
+    featured: false,
+    items: [
+      '3 Instagram Reel promotions',
+      '3 on-site shoot sessions',
+      'Premium cinematic video editing',
+      'Complete social media management',
+      'Advanced content strategy',
+      'Monthly performance analysis',
+      'Brand awareness campaigns',
+    ],
+  },
+]
+
+// -------------------------------------------------------
 // Shiva personal images (added by user)
 // -------------------------------------------------------
 
 export const SHIVA_IMAGES = {
   profile: withBasePath('/shiva-profile.jpg'),
-  featured: withBasePath('/unprofessional.jpg'),
 }

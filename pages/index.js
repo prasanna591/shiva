@@ -13,7 +13,7 @@ import WhatsAppFloat from '../components/WhatsAppFloat'
 import VideoLightbox from '../components/VideoLightbox'
 import MotionProvider from '../components/MotionProvider'
 import CursorFX from '../components/CursorFX'
-import { SHIVA, SHIVA_ABOUT, SHIVA_JOURNEY, SHIVA_CONTENT_PILLARS, SHIVA_FEATURED, SHIVA_PERFORMANCE, SHIVA_COLLABS, SHIVA_CONNECT, SHIVA_IMAGES } from '../data/content'
+import { SHIVA, SHIVA_ABOUT, SHIVA_JOURNEY, SHIVA_FEATURED, SHIVA_PERFORMANCE, SHIVA_COLLABS, SHIVA_CONNECT, SHIVA_IMAGES, SHIVA_PLANS } from '../data/content'
 
 const TITLE = 'SHIVA — Digital Creator Portfolio'
 const DESCRIPTION =
@@ -63,23 +63,6 @@ export default function Home() {
           <div className="about-profile" aria-hidden="true">
             <Image src={SHIVA_IMAGES.profile} alt="Shiva, digital creator" fill sizes="(max-width: 767px) 92vw, 40vw" loading="lazy" className="about-profile-img" />
           </div>
-          <div className="about-board">
-            <div className="about-board-head">
-              <span>Creator ID</span>
-              <span>{SHIVA.name}</span>
-            </div>
-            <div className="about-stats">
-              {SHIVA_JOURNEY.stats.map((stat, i) => (
-                <div key={stat.label} className="stat" style={{ '--stat-color': `var(--signal-${['red','yellow','cyan','blue'][i % 4]})` }}>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                  <div className="stat-ticks" aria-hidden="true">
-                    <i /><i /><i /><i /><i /><i />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
@@ -96,27 +79,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- Shiva: Content Creation --- */}
-      <section id="content-creation" className="section content-section" aria-labelledby="content-heading">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <h2 id="content-heading" data-wipe>Content Creation</h2>
-              <p>Content that connects.</p>
-            </div>
-          </div>
-          <div className="pillar-grid">
-            {SHIVA_CONTENT_PILLARS.map((pillar, i) => (
-              <div key={pillar.title} className="pillar-card" style={{ '--pillar-color': `var(--signal-${['red','yellow','cyan','blue'][i % 4]})` }}>
-                <span className="pillar-signal" aria-hidden="true" />
-                <h3>{pillar.title}</h3>
-                <p>{pillar.body}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* --- Shiva: Featured Content --- */}
       <section id="featured-content" className="section featured-section" aria-labelledby="featured-heading">
         <div className="container">
@@ -127,10 +89,6 @@ export default function Home() {
             </div>
           </div>
           <div className="reel-grid">
-            <div className="reel-card reel-card-featured" style={{ gridColumn: '1 / -1' }}>
-              <Image src={SHIVA_IMAGES.featured} alt="Featured content moment" fill sizes="(max-width: 767px) 92vw, 60vw" loading="lazy" className="reel-featured-img" />
-              <span className="reel-views">Featured moment</span>
-            </div>
             {SHIVA_FEATURED.reels.map((reel, i) => (
               <div key={reel.views} className="reel-card">
                 <span className="reel-views">{reel.views}</span>
@@ -191,6 +149,35 @@ export default function Home() {
             ))}
           </div>
           <a href={SHIVA_COLLABS.ctaUrl} className="btn btn-primary" data-magnetic>{SHIVA_COLLABS.cta}</a>
+        </div>
+      </section>
+
+      {/* --- Shiva: Pricing Plans --- */}
+      <section id="pricing-plans" className="section plans-section" aria-labelledby="plans-heading">
+        <div className="container">
+          <div className="section-head">
+            <div className="section-head-copy">
+              <h2 id="plans-heading" data-wipe>Pricing Plans</h2>
+              <p>Choose a plan that fits your brand.</p>
+            </div>
+          </div>
+          <div className="plan-grid">
+            {SHIVA_PLANS.map((plan) => (
+              <div key={plan.name} className={`plan-card ${plan.featured ? 'plan-featured' : ''}`}>
+                <div className="plan-head">
+                  <span className="plan-name">{plan.name}</span>
+                  {plan.featured && <span className="plan-badge">Recommended</span>}
+                </div>
+                <div className="plan-price">{plan.price}<span className="plan-period">{plan.period}</span></div>
+                <ul className="plan-list">
+                  {plan.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <button className="btn btn-primary plan-cta" data-magnetic>Choose {plan.name}</button>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

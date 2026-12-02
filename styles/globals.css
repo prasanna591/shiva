@@ -429,20 +429,6 @@ h1, h2, h3 { font-family: var(--display); }
 .about-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: start; }
 .about-copy { min-width: 0; }
 .about-copy p { color: var(--muted); font-size: clamp(0.95rem, 3.6vw, 1.04rem); margin-bottom: 1.1rem; max-width: 66ch; }
-.about-board {
-  position: relative; overflow: hidden; background: var(--ink); color: var(--paper);
-  border-radius: 16px; padding: 1.15rem; box-shadow: 12px 18px 50px rgba(18, 16, 13, 0.18);
-}
-.about-board::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 8px;
-  background: linear-gradient(90deg, var(--signal-red) 0 25%, var(--signal-yellow) 25% 50%, var(--signal-cyan) 50% 75%, var(--signal-blue) 75% 100%);
-}
-.about-board-head {
-  display: flex; justify-content: space-between; gap: 1rem; padding-top: 0.35rem;
-  margin-bottom: 1rem; font-family: var(--mono); font-size: 0.56rem; font-weight: 600;
-  letter-spacing: 0.1em; text-transform: uppercase; color: rgba(244, 239, 228, 0.68);
-}
-.about-board-head span:last-child { color: var(--signal-yellow); }
 
 /* ---------- Shiva: About profile image --- */
 .about-profile {
@@ -576,7 +562,8 @@ h1, h2, h3 { font-family: var(--display); }
   font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   background: var(--signal-red); color: var(--ink); padding: 0.1rem 0.45rem; border-radius: 3px;
 }
-.plan-price { font-family: var(--display); font-size: 1.6rem; font-weight: 800; color: var(--ink); }
+.plan-price { font-family: var(--display); font-size: 1.6rem; font-weight: 800; color: var(--ink); display: flex; align-items: baseline; gap: 0.4rem; }
+.plan-period { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .plan-list { display: flex; flex-direction: column; gap: 0.4rem; color: rgba(18, 16, 13, 0.8); font-size: 0.92rem; line-height: 1.5; padding-left: 1.1rem; }
 .plan-list li { position: relative; padding-left: 0.9rem; }
 .plan-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--signal-red); font-weight: 700; }
@@ -604,28 +591,6 @@ h1, h2, h3 { font-family: var(--display); }
 .journey-section { background: var(--paper); }
 .journey-body { color: var(--muted); font-size: clamp(0.95rem, 3.6vw, 1.08rem); line-height: 1.7; max-width: 66ch; margin-bottom: 2rem; }
 
-/* ---------- Shiva: Content Creation --- */
-.content-section { background: var(--paper); }
-.pillar-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
-.pillar-card {
-  position: relative; overflow: hidden; background: var(--paper-bright);
-  border: 2px solid var(--ink); border-radius: 14px; padding: 1.4rem 1.2rem;
-  display: flex; flex-direction: column; gap: 0.8rem;
-}
-.pillar-card::before {
-  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 6px;
-  background: var(--pillar-color);
-}
-.pillar-signal {
-  position: absolute; top: 0; left: 0; z-index: 5; width: 100%; height: 6px;
-  background: var(--pillar-color); transform-origin: left center;
-}
-.pillar-card h3 {
-  font-family: var(--mono); font-size: 1rem; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-}
-.pillar-card p { color: var(--ink); font-size: 0.94rem; line-height: 1.6; margin: 0; }
-
 /* ---------- Shiva: Featured Content --- */
 .featured-section { background: var(--paper); }
 .reel-grid { display: grid; grid-template-columns: 1fr; gap: 0.8rem; margin-top: 1rem; }
@@ -637,20 +602,6 @@ h1, h2, h3 { font-family: var(--display); }
 .reel-views {
   font-family: var(--mono); font-size: 1.1rem; font-weight: 800;
   letter-spacing: -0.02em; color: var(--paper);
-}
-.reel-card-featured {
-  position: relative; overflow: hidden; background: var(--ink);
-  border: 2px solid var(--ink); border-radius: 16px;
-  box-shadow: 12px 18px 50px rgba(18, 16, 13, 0.2);
-  aspect-ratio: 3 / 4; width: 100%; display: grid; place-items: center;
-}
-.reel-featured-img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.reel-card-featured .reel-views {
-  position: absolute; bottom: 1rem; left: 1rem; z-index: 2;
-  background: var(--signal-yellow); color: var(--ink);
-  padding: 0.45rem 0.9rem; border-radius: 6px;
-  font-family: var(--mono); font-size: 0.95rem; font-weight: 800;
-  box-shadow: 0 6px 14px rgba(18, 16, 13, 0.25);
 }
 
 /* ---------- Shiva: Performance --- */
@@ -867,7 +818,7 @@ h1, h2, h3 { font-family: var(--display); }
   .hero-inner { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 3.5rem; }
   .hero h1 { font-size: clamp(3.5rem, 7.2vw, 6rem); }
 
-  .about-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr) minmax(0, 0.9fr); gap: 3rem; }
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
   .contact-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: 3.5rem; }
   .contact-form { padding: 1.8rem; }
   .service-status { display: inline; }

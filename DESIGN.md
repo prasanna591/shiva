@@ -47,18 +47,17 @@ Color strategy: Committed — saturated signal colors own whole regions (color b
 3. Services (channel lineup) — preserved 3 agency services
 4. About Me — Shiva's personal about copy + **Shiva profile photo** (`public/shiva-profile.jpg`) in a framed about-profile card
 5. Digital Journey — growth story + 5 headline stats (20Cr+, 18.6K+, 796K+, 1.58M+, 10.7M+)
-6. Content Creation — 4 pillars (Relatable Comedy, Entertainment & Trends, Lifestyle & Personal Moments, Gaming & Reactions)
-7. Featured Content — 5 reel highlights + **featured moment image** (`public/unprofessional.jpg`) as a full-width featured reel card + Watch on Instagram CTA
-8. Performance & Reach — 90-day Instagram metrics + content distribution
-9. Brand Collaborations — collaboration opportunities + Let's Collaborate CTA
+6. Featured Content — 5 reel highlights (10.7M, 7.4M, 4.2M, 477K+, 129K+ views) + Watch on Instagram CTA
+7. Performance & Reach — 90-day Instagram metrics + content distribution
+8. Brand Collaborations — collaboration opportunities + Let's Collaborate CTA
+9. Pricing Plans — Starter/Growth/Premium plans + CTAs
 10. Connect With Me — Instagram @zhivahhhh + email placeholder + Follow on Instagram CTA
 11. Contact (preserved) — contact form + WhatsApp flow
 
-## User-added images
+## Removed
 
-Two images were added by the user (root `shiva_profile.jpeg`, `unproffestional.jpeg`), optimized and copied to `public/`:
-- `public/shiva-profile.jpg` (1200×1600) — Shiva's creator profile photo, placed in the About Me section.
-- `public/unprofessional.jpg` (1200×1600) — featured moment visual, placed as a full-width featured reel card in Featured Content.
+- Content Creation / pillars section (features) removed per user request.
+- Featured moment image (`unprofessional.jpg`) removed per user request.
 
 Both are referenced basePath-aware via `SHIVA_IMAGES.profile` and `SHIVA_IMAGES.featured` in `data/content.js`.
 
