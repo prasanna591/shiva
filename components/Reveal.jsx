@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-export default function Reveal({ children, delay = 0, className = '', x = 0, as: Tag = 'div' }) {
+export default function Reveal({ children, delay = 0, className = '', x = 0, style, as: Tag = 'div' }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -27,7 +27,7 @@ export default function Reveal({ children, delay = 0, className = '', x = 0, as:
   }, [delay, x])
 
   return (
-    <Tag ref={ref} className={className}>
+    <Tag ref={ref} className={className} style={style}>
       {children}
     </Tag>
   )

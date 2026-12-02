@@ -1,0 +1,240 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned Gel Light Lab. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Gel Light Lab",
+      "kicker": "THE ROLL",
+      "lineage": "photo-studio gel carts and lighting grids",
+      "thesis": "A bright studio wall where every project is a saturated gel frame that shifts under light.",
+      "palette": ["#f6f1e7", "#ff2e88", "#00c2ff", "#ffb300", "#6d28d9", "#15120f"],
+      "materials": ["gel filters", "softbox glow", "paper tape"],
+      "viewport": "Studio-white hero split by overlapping magenta, cyan and amber gels, with the work reel glowing behind the light.",
+      "risk": "Too many gels can turn candy; one dominant color per region keeps the brand readable.",
+      "raised": [
+        { "from": "challenger-brick", "raise": "Stud-grid alignment: cards and section content snap to a visible grid with numbered cue labels." },
+        { "from": "challenger-darkroom", "raise": "Develop reveal: work thumbnails emerge from a soft color blur into a fully graded image." },
+        { "from": "challenger-mezzotint", "raise": "Proof toggle: each work card can flip between its raw and graded frame." }
+      ],
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1, "accent": true },
+          { "label": "headline", "x": 0, "y": 1, "w": 7, "h": 2 },
+          { "label": "gel field", "x": 7, "y": 1, "w": 5, "h": 4, "accent": true },
+          { "label": "cta", "x": 0, "y": 3, "w": 3, "h": 1 },
+          { "label": "work reel", "x": 0, "y": 5, "w": 12, "h": 3 },
+          { "label": "cue strip", "x": 0, "y": 8, "w": 12, "h": 1, "accent": true },
+          { "label": "stats", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Broadcast Motion Kit",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "TV channel idents and lower-thirds",
+      "thesis": "A channel ident for the brand: kinetic type, color bars and credit strips.",
+      "palette": ["#0b0b0f", "#ff3d00", "#ffe600", "#00d4ff", "#f4f1e8"],
+      "materials": ["broadcast bars", "scan lines", "kinetic type"],
+      "viewport": "Full-bleed kinetic type over color bars, with a running credit line and work clips cutting in.",
+      "risk": "Familiar agency-reel energy; must feel authored, not like a template.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "kinetic type", "x": 0, "y": 1, "w": 12, "h": 3, "accent": true },
+          { "label": "color bars", "x": 0, "y": 4, "w": 12, "h": 1, "accent": true },
+          { "label": "credit marquee", "x": 0, "y": 5, "w": 12, "h": 1 },
+          { "label": "work clips", "x": 0, "y": 6, "w": 12, "h": 3 },
+          { "label": "cta", "x": 0, "y": 9, "w": 4, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-cyclorama",
+      "kind": "challenger",
+      "catalogId": "stagecraft-theater-lighting-cyclorama-dawn",
+      "label": "Studio Cyclorama",
+      "verdict": "competitive",
+      "lineage": "theater cyclorama lighting",
+      "thesis": "An infinite color horizon that shifts from black to cobalt, rose and daylight behind the work.",
+      "palette": ["#050508", "#2447ff", "#ff5c8a", "#fff6ea"],
+      "materials": ["cyc wash", "light haze", "cue stencils"],
+      "viewport": "A curved horizon fills the first view with work floating in the band of light.",
+      "case": "Holds the light-and-atmosphere axis, but reads more theater than studio partner.",
+      "risk": "The dark start can feel like the current site.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "horizon bands", "x": 0, "y": 1, "w": 12, "h": 5, "accent": true },
+          { "label": "work plates", "x": 1, "y": 3, "w": 10, "h": 2 },
+          { "label": "cue labels", "x": 0, "y": 6, "w": 12, "h": 1 },
+          { "label": "cta", "x": 0, "y": 7, "w": 4, "h": 1 },
+          { "label": "sections", "x": 0, "y": 8, "w": 12, "h": 2 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-ink",
+      "kind": "challenger",
+      "catalogId": "medium-native-fluid-ink-basin",
+      "label": "Ink Basin",
+      "verdict": "competitive",
+      "lineage": "suminagashi marbling",
+      "thesis": "A live ink basin where dragging stirs color and work thumbnails ride the current.",
+      "palette": ["#f7f4ec", "#1c2a6b", "#e63b7a", "#12a594", "#121212"],
+      "materials": ["sumi ink", "water", "paper grain"],
+      "viewport": "One continuous marbled surface with work frames floating in the ink.",
+      "case": "Holds the lively, tactile axis; loses clarity as an agency offer.",
+      "risk": "Can read as an art demo rather than a partner site.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "ink basin", "x": 0, "y": 1, "w": 12, "h": 7, "accent": true },
+          { "label": "floating work", "x": 2, "y": 3, "w": 8, "h": 2 },
+          { "label": "headline margin", "x": 0, "y": 1, "w": 4, "h": 2 },
+          { "label": "cta", "x": 0, "y": 8, "w": 4, "h": 1 },
+          { "label": "footer", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-hoarding",
+      "kind": "challenger",
+      "catalogId": "posters-covers-sleeves-wuxia-painted-hoarding",
+      "label": "Painted Hoarding",
+      "verdict": "competitive",
+      "lineage": "painted martial-arts film bills",
+      "thesis": "Each project as a painted film bill: brush title, cloud wash and a held cinematic moment.",
+      "palette": ["#f3e7d3", "#c62f2f", "#101418", "#d5a72c"],
+      "materials": ["brush ink", "cloud wash", "cinnabar"],
+      "viewport": "A held painted frame with a vertical title and the work billed across the lower band.",
+      "case": "Holds the cinematic and colorful axis; the film-bill language competes with the agency offer.",
+      "risk": "Drama can overpower the services and contact path.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "painted scene", "x": 0, "y": 1, "w": 9, "h": 5, "accent": true },
+          { "label": "vertical title", "x": 9, "y": 1, "w": 3, "h": 5 },
+          { "label": "billing band", "x": 0, "y": 6, "w": 12, "h": 2 },
+          { "label": "cta", "x": 0, "y": 8, "w": 4, "h": 1 },
+          { "label": "footer", "x": 0, "y": 9, "w": 12, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-brick",
+      "kind": "challenger",
+      "catalogId": "games-toys-physics-play-brick-build-instructions",
+      "label": "Brick Instructions",
+      "verdict": "declined",
+      "lineage": "brick build-instruction booklets",
+      "thesis": "The site as a numbered build sequence with snap-to-grid cards.",
+      "palette": ["#8fd3ff", "#f4f1e8", "#e03a2f", "#ffd400", "#111111"],
+      "materials": ["instruction paper", "stud grid", "black keyline"],
+      "viewport": "A numbered step spread with 1:1 call-outs and a snap grid.",
+      "case": "Fuses poorly: brand leads do not read the site as an assembly manual.",
+      "risk": "Toys read juvenile for a B2B agency.",
+      "kept": "Numbered, snap-to-grid card choreography.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "step number", "x": 0, "y": 0, "w": 2, "h": 2, "accent": true },
+          { "label": "instruction grid", "x": 2, "y": 0, "w": 10, "h": 6 },
+          { "label": "call-out", "x": 9, "y": 6, "w": 3, "h": 2 },
+          { "label": "next step", "x": 0, "y": 8, "w": 6, "h": 2 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-darkroom",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-darkroom-safelight-bay",
+      "label": "Safelight Bay",
+      "verdict": "declined",
+      "lineage": "photographic darkrooms",
+      "thesis": "Work develops through amber safelight stations and timed trays.",
+      "palette": ["#2a1107", "#ff8a1f", "#d9d2c5", "#101010"],
+      "materials": ["safelight", "wet print", "enamel tray"],
+      "viewport": "An amber room with the first print emerging in the developer tray.",
+      "case": "Too dark and chemical for the lively first impression the brief asks for.",
+      "risk": "Amber monochrome undercuts the color demand.",
+      "kept": "Progressive develop reveal for work thumbnails.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "develop tray", "x": 1, "y": 2, "w": 7, "h": 4, "accent": true },
+          { "label": "timer", "x": 9, "y": 2, "w": 2, "h": 2 },
+          { "label": "print line", "x": 0, "y": 6, "w": 12, "h": 2 },
+          { "label": "cta", "x": 0, "y": 8, "w": 4, "h": 1 }
+        ]
+      }
+    },
+    {
+      "id": "challenger-mezzotint",
+      "kind": "challenger",
+      "catalogId": "ink-pigment-printmaking-mezzotint-velvet-night",
+      "label": "Velvet Night",
+      "verdict": "declined",
+      "lineage": "mezzotint printmaking",
+      "thesis": "Images emerge by burnishing light out of a velvet black plate.",
+      "palette": ["#050505", "#e8e2d6", "#6a4a32"],
+      "materials": ["rocked plate", "burnished silver", "plate tone"],
+      "viewport": "A black plate with one face and one silver sleeve slowly surfacing.",
+      "case": "Nearly monochrome and night-bound; contradicts the demand for color.",
+      "risk": "Repeats the current site's darkness.",
+      "kept": "A proof toggle that reveals the graded version of a frame.",
+      "wireframe": {
+        "cols": 12,
+        "rows": 10,
+        "regions": [
+          { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+          { "label": "velvet plate", "x": 0, "y": 1, "w": 12, "h": 6, "accent": true },
+          { "label": "burnished figure", "x": 4, "y": 2, "w": 4, "h": 4 },
+          { "label": "caption", "x": 0, "y": 7, "w": 6, "h": 1 },
+          { "label": "proof states", "x": 0, "y": 8, "w": 12, "h": 2 }
+        ]
+      }
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code" },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The polished agency standard",
+    "thesis": "Clean white portfolio with a bold headline, work grid and clear contact CTA.",
+    "palette": ["#ffffff", "#111827", "#6d28d9"],
+    "materials": ["clean grid", "product photography"],
+    "viewport": "The arrangement a visitor expects, executed at full craft.",
+    "risk": "Indistinguishable from the competition by design.",
+    "wireframe": {
+      "cols": 12,
+      "rows": 10,
+      "regions": [
+        { "label": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "label": "headline", "x": 0, "y": 1, "w": 6, "h": 2 },
+        { "label": "hero media", "x": 6, "y": 1, "w": 6, "h": 4 },
+        { "label": "cta", "x": 0, "y": 3, "w": 3, "h": 1 },
+        { "label": "work grid", "x": 0, "y": 5, "w": 12, "h": 3 },
+        { "label": "footer", "x": 0, "y": 9, "w": 12, "h": 1 }
+      ]
+    }
+  },
+  "steer": true
+}

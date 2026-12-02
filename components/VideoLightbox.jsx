@@ -56,13 +56,16 @@ export default function VideoLightbox({ isOpen, onClose, videoSrc, posterSrc }) 
     >
       <button ref={closeRef} className="lightbox-close" onClick={onClose} aria-label="Close video" type="button">&times;</button>
       <div className="lightbox-content">
+        <div className="lightbox-bars" aria-hidden="true">
+          <span /><span /><span /><span />
+        </div>
         <video
           controls
           autoPlay
           playsInline
           poster={posterSrc}
           src={videoSrc}
-          preload="metadata"
+          preload="none"
           title="Portfolio video"
         />
       </div>

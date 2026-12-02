@@ -5,6 +5,7 @@ import Reveal from './Reveal'
 
 const RING_BREAKPOINT = '(min-width: 900px)'
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+const TONES = ['red', 'yellow', 'cyan']
 
 export default function Services() {
   const [index, setIndex] = useState(0)
@@ -47,8 +48,11 @@ export default function Services() {
     <section id="services" className="section services-section" aria-labelledby="services-heading">
       <div className="container">
         <Reveal className="section-head">
-          <h2 id="services-heading" data-wipe>Services</h2>
-          <p>Everything you need to grow your brand online.</p>
+          <div className="section-head-copy">
+            <h2 id="services-heading" data-wipe>Services</h2>
+            <p>Everything you need to grow your brand online.</p>
+          </div>
+          <span className="section-index">{SERVICES.length} channels</span>
         </Reveal>
         <div
           className="services-stage"
@@ -65,11 +69,15 @@ export default function Services() {
               <div
                 className={`service-card ${i === index ? 'is-active' : ''}`}
                 key={service.title}
-                style={{ '--i': i }}
+                style={{ '--i': i, '--service-color': `var(--signal-${TONES[i % TONES.length]})` }}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${SERVICES.length}`}
               >
+                <div className="service-meta" aria-hidden="true">
+                  <span className="service-channel">CH {String(i + 1).padStart(2, '0')}</span>
+                  <span className="service-status">{i === index ? 'On air' : 'Standby'}</span>
+                </div>
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>
                 <ul>

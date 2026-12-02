@@ -58,6 +58,7 @@ export default function MotionProvider() {
       if (reduce) return
 
       gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero-meta', { y: 14, opacity: 0, duration: 0.6 })
         .from('.hero-word', {
           yPercent: 115,
           rotateX: -65,
@@ -65,18 +66,19 @@ export default function MotionProvider() {
           duration: 1.05,
           stagger: 0.055,
           transformOrigin: '50% 100%',
-        })
+        }, '-=0.45')
         .from('.hero-desc', { y: 18, opacity: 0, duration: 0.7 }, '-=0.6')
         .from('.hero-actions .btn', { y: 14, opacity: 0, stagger: 0.09, duration: 0.6 }, '-=0.5')
-        .from('.hero-scroll', { opacity: 0, duration: 0.5 }, '-=0.35')
-
-      gsap.to('.hero-reel', { rotationY: 360, duration: 52, ease: 'none', repeat: -1 })
+        .from('.hero-bars', { scaleX: 0, opacity: 0, duration: 0.5, transformOrigin: 'left center' }, '-=0.35')
+        .from('.hero-monitor', { y: 26, opacity: 0, duration: 0.8 }, '-=0.55')
+        .from('.monitor-tile', { opacity: 0, scale: 0.94, duration: 0.45, stagger: 0.045 }, '-=0.55')
+        .from('.hero-scroll', { opacity: 0, duration: 0.5 }, '-=0.3')
 
       gsap.timeline({
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.7 },
       })
-        .to('.hero-inner', { y: -70, scale: 0.9, opacity: 0, filter: 'blur(8px)', ease: 'none' }, 0)
-        .to('.hero-stage', { y: 130, opacity: 0.18, ease: 'none' }, 0)
+        .to('.hero-copy', { y: -50, opacity: 0.1, ease: 'none' }, 0)
+        .to('.hero-monitor', { y: 80, scale: 0.92, opacity: 0.18, ease: 'none' }, 0)
 
       if (finePointer) {
         const hero = document.querySelector('.hero')
@@ -85,8 +87,8 @@ export default function MotionProvider() {
             const rect = hero.getBoundingClientRect()
             const nx = (e.clientX - rect.left) / rect.width - 0.5
             const ny = (e.clientY - rect.top) / rect.height - 0.5
-            gsap.to('.hero-copy', { x: nx * 20, y: ny * 12, duration: 0.9, ease: 'power3.out', overwrite: 'auto' })
-            gsap.to('.hero-reel', { rotationX: -9 - ny * 10, duration: 1.1, ease: 'power3.out', overwrite: 'auto' })
+            gsap.to('.hero-copy', { x: nx * 14, duration: 0.9, ease: 'power3.out', overwrite: 'auto' })
+            gsap.to('.hero-monitor', { x: nx * -10, duration: 1.1, ease: 'power3.out', overwrite: 'auto' })
           }
           hero.addEventListener('pointermove', onMove)
           cleanups.push(() => hero.removeEventListener('pointermove', onMove))

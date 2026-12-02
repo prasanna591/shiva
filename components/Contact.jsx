@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 
 const WHATSAPP = 'https://wa.me/917667769909'
-const EMAIL = 'hello@unfoldagency.com'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', service: 'Content Shoot', message: '' })
@@ -32,20 +31,22 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact-section" aria-labelledby="contact-heading">
       <div className="container contact-inner">
-        <Reveal x={-30}>
+        <Reveal className="contact-copy" x={-30}>
           <h2 id="contact-heading" data-wipe>Let&apos;s Work Together</h2>
           <p>Ready to unfold your brand&apos;s potential? Send us a message.</p>
           <div className="contact-details">
-            <div className="contact-item"><span className="label">Email</span><a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
             <div className="contact-item"><span className="label">Location</span><span>India</span></div>
           </div>
           <div className="socials">
             <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="social-link">WhatsApp</a>
-            <a href={`mailto:${EMAIL}`} className="social-link">Email</a>
           </div>
         </Reveal>
         <Reveal x={30} delay={100}>
           <form className="contact-form" onSubmit={handleSubmit}>
+            <div className="form-head" aria-hidden="true">
+              <span>New project enquiry</span>
+              <span>Secure line</span>
+            </div>
             <div className="form-group">
               <label htmlFor="contact-name">Name</label>
               <input id="contact-name" name="name" type="text" placeholder="Your name…" autoComplete="name" value={form.name} onChange={handleChange} required />
@@ -69,8 +70,7 @@ export default function Contact() {
             </div>
             <button type="submit" className={`btn submit-btn ${sent ? 'sent' : ''}`} data-magnetic>{sent ? 'Opening WhatsApp…' : 'Send Message'}</button>
             <p className="form-status" role="status" aria-live="polite">
-              {sent ? 'WhatsApp is opening with your message. If it doesn’t, email us at ' : ''}
-              {sent ? <a className="text-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> : ''}
+              {sent ? 'WhatsApp is opening with your message. If it doesn’t, use the form above.' : ''}
             </p>
           </form>
         </Reveal>

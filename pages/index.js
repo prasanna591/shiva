@@ -2,8 +2,10 @@ import Head from 'next/head'
 import { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
+import Ticker from '../components/Ticker'
 import Work from '../components/Work'
 import Services from '../components/Services'
+import Proposal from '../components/Proposal'
 import About from '../components/About'
 import Contact from '../components/Contact'
 import Footer from '../components/Footer'
@@ -39,8 +41,10 @@ export default function Home() {
       <MotionProvider />
       <Navbar />
       <Hero />
+      <Ticker />
       <Work openVideo={openVideo} />
       <Services />
+      <Proposal />
       <About />
       <Contact />
       <Footer />

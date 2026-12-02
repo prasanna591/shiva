@@ -6,8 +6,8 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <meta name="theme-color" content="#0a0a0a" />
-        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#f4efe4" />
+        <meta name="color-scheme" content="light" />
         <link rel="icon" href={`${basePath}/favicon.svg`} type="image/svg+xml" />
         <style
           dangerouslySetInnerHTML={{

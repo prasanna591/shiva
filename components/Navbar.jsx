@@ -40,13 +40,14 @@ export default function Navbar() {
   return (
     <nav className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Primary">
       <div className="nav-container">
-        <Link href="/" className="logo" aria-label="UNFOLD home">
+        <Link href="/" className="logo logo--ink" aria-label="UNFOLD home">
           <Image src={withBasePath('/logo.png')} alt="" width={596} height={144} priority />
         </Link>
         <div className="desktop-nav">
           {NAV_LINKS.map((link) => (
             <a key={link.name} href={link.href}>{link.name}</a>
           ))}
+          <a href="#contact" className="nav-cta">Start a project</a>
         </div>
         <button
           onClick={() => setIsOpen((open) => !open)}
@@ -67,6 +68,7 @@ export default function Navbar() {
         {NAV_LINKS.map((link) => (
           <a key={link.name} href={link.href} onClick={() => setIsOpen(false)}>{link.name}</a>
         ))}
+        <a href="#contact" className="mobile-cta" onClick={() => setIsOpen(false)}>Start a project</a>
       </div>
       <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
     </nav>
