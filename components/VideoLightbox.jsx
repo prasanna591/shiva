@@ -51,11 +51,20 @@ export default function VideoLightbox({ isOpen, onClose, videoSrc, posterSrc }) 
       role="dialog"
       aria-modal="true"
       aria-label="Video player"
+      data-lenis-prevent
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
-      <button ref={closeRef} className="lightbox-close" onClick={onClose} aria-label="Close video">&times;</button>
+      <button ref={closeRef} className="lightbox-close" onClick={onClose} aria-label="Close video" type="button">&times;</button>
       <div className="lightbox-content">
-        <video controls autoPlay playsInline poster={posterSrc} src={videoSrc} preload="metadata" />
+        <video
+          controls
+          autoPlay
+          playsInline
+          poster={posterSrc}
+          src={videoSrc}
+          preload="metadata"
+          title="Portfolio video"
+        />
       </div>
     </div>
   )

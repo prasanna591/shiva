@@ -1,9 +1,14 @@
+import Link from 'next/link'
+import Image from 'next/image'
+
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="logo footer-logo">UNFOLD</div>
-        <p>&copy; {new Date().getFullYear()} UNFOLD Agency. All rights reserved.</p>
+        <Link href="/" className="logo footer-logo" aria-label="UNFOLD home">
+          <Image src="/logo.png" alt="" width={596} height={144} />
+        </Link>
+        <p suppressHydrationWarning>&copy; {new Date().getFullYear()} UNFOLD Agency. All rights reserved.</p>
       </div>
     </footer>
   )

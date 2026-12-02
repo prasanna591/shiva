@@ -3,29 +3,51 @@ import gsap from 'gsap'
 import { SERVICES } from '../data/content'
 import Reveal from './Reveal'
 
+const RING_BREAKPOINT = '(min-width: 900px)'
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+
 export default function Services() {
   const [index, setIndex] = useState(0)
   const ringRef = useRef(null)
 
   useEffect(() => {
-    if (!ringRef.current) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (window.matchMedia('(max-width: 768px)').matches) return
-    gsap.to(ringRef.current, {
-      rotationY: -index * (360 / SERVICES.length),
-      duration: 0.9,
-      ease: 'expo.out',
-      overwrite: 'auto',
-    })
+    const ring = ringRef.current
+    if (!ring) return
+
+    const desktop = window.matchMedia(RING_BREAKPOINT)
+    const reduce = window.matchMedia(REDUCED_MOTION)
+
+    const applyRotation = () => {
+      if (!desktop.matches || reduce.matches) {
+        gsap.set(ring, { clearProps: 'transform' })
+        return
+      }
+      gsap.to(ring, {
+        rotationY: -index * (360 / SERVICES.length),
+        duration: 0.9,
+        ease: 'expo.out',
+        overwrite: 'auto',
+      })
+    }
+
+    applyRotation()
+    desktop.addEventListener('change', applyRotation)
+    reduce.addEventListener('change', applyRotation)
+
+    return () => {
+      desktop.removeEventListener('change', applyRotation)
+      reduce.removeEventListener('change', applyRotation)
+      gsap.killTweensOf(ring)
+    }
   }, [index])
 
   const step = (direction) => setIndex((prev) => (prev + direction + SERVICES.length) % SERVICES.length)
 
   return (
-    <section id="services" className="section services-section">
+    <section id="services" className="section services-section" aria-labelledby="services-heading">
       <div className="container">
         <Reveal className="section-head">
-          <h2 data-wipe>Services</h2>
+          <h2 id="services-heading" data-wipe>Services</h2>
           <p>Everything you need to grow your brand online.</p>
         </Reveal>
         <div
@@ -44,6 +66,9 @@ export default function Services() {
                 className={`service-card ${i === index ? 'is-active' : ''}`}
                 key={service.title}
                 style={{ '--i': i }}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${SERVICES.length}`}
               >
                 <h3>{service.title}</h3>
                 <p>{service.description}</p>

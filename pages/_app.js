@@ -2,8 +2,11 @@ import '../styles/globals.css'
 
 export default function MyApp({ Component, pageProps }) {
   return (
-    <main className="min-h-screen antialiased">
-      <Component {...pageProps} />
-    </main>
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <main id="main" className="site-main">
+        <Component {...pageProps} />
+      </main>
+    </>
   )
 }

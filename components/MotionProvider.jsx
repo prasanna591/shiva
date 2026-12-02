@@ -12,12 +12,25 @@ export default function MotionProvider() {
     let lenis = null
     let raf = null
     if (!reduce) {
-      lenis = new Lenis({ duration: 1.05, wheelMultiplier: 0.9, touchMultiplier: 1.4, anchors: true })
+      lenis = new Lenis({
+        duration: 1.05,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.4,
+        anchors: true,
+        autoResize: true,
+      })
       lenis.on('scroll', ScrollTrigger.update)
       raf = (time) => lenis.raf(time * 1000)
       gsap.ticker.add(raf)
       gsap.ticker.lagSmoothing(0)
     }
+
+    ScrollTrigger.config({ ignoreMobileResize: true })
+    let cancelled = false
+    const refresh = () => { if (!cancelled) ScrollTrigger.refresh() }
+    window.addEventListener('load', refresh)
+    if (document.fonts?.ready) document.fonts.ready.then(refresh).catch(() => {})
+    const refreshTimer = setTimeout(refresh, 600)
 
     const cleanups = []
 
@@ -140,17 +153,28 @@ export default function MotionProvider() {
         })
       }
 
-      gsap.from('.work-cell', {
-        z: -320,
-        rotationX: 12,
-        y: 36,
-        opacity: 0,
-        duration: 1.05,
-        ease: 'expo.out',
-        stagger: 0.07,
-        transformPerspective: 1200,
-        scrollTrigger: { trigger: '.work-grid', start: 'top 88%', once: true },
-      })
+      if (finePointer) {
+        gsap.from('.work-cell', {
+          z: -320,
+          rotationX: 12,
+          y: 36,
+          opacity: 0,
+          duration: 1.05,
+          ease: 'expo.out',
+          stagger: 0.07,
+          transformPerspective: 1200,
+          scrollTrigger: { trigger: '.work-grid', start: 'top 88%', once: true },
+        })
+      } else {
+        gsap.from('.work-cell', {
+          y: 26,
+          opacity: 0,
+          duration: 0.7,
+          ease: 'expo.out',
+          stagger: 0.06,
+          scrollTrigger: { trigger: '.work-grid', start: 'top 90%', once: true },
+        })
+      }
 
       gsap.utils.toArray('[data-wipe]').forEach((el) => {
         gsap.fromTo(
@@ -183,8 +207,11 @@ export default function MotionProvider() {
     })
 
     return () => {
+      cancelled = true
       cleanups.forEach((fn) => fn())
       ctx.revert()
+      window.removeEventListener('load', refresh)
+      clearTimeout(refreshTimer)
       if (raf) gsap.ticker.remove(raf)
       if (lenis) lenis.destroy()
     }

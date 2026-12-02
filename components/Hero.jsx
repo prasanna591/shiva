@@ -6,12 +6,12 @@ const LINES = ["We unfold your", "brand's story."]
 
 export default function Hero() {
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" aria-labelledby="hero-heading">
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-reel">
           {WORK_ITEMS.slice(0, 6).map((item, i) => (
             <div className="reel-frame" key={item.id} style={{ '--i': i }}>
-              <Image src={item.poster} alt="" fill sizes="168px" priority={i < 2} />
+              <Image src={item.poster} alt="" fill sizes="(max-width: 479px) 86px, (max-width: 899px) 140px, 168px" priority={i < 2} />
             </div>
           ))}
         </div>
@@ -19,7 +19,7 @@ export default function Hero() {
       </div>
       <div className="hero-inner">
         <div className="hero-copy">
-          <h1>
+          <h1 id="hero-heading">
             {LINES.map((line) => {
               const words = line.split(' ')
               return (
