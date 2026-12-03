@@ -32,6 +32,7 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-heading">
+      <div className="hero-glow" aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-copy">
           <div className="hero-meta" aria-hidden="true">

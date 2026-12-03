@@ -1,7 +1,7 @@
 import { withBasePath } from '../lib/assets'
 
 // -------------------------------------------------------
-// Preserved existing agency data (UNFOLD) — never removed
+// Preserved existing agency data (SHIVA) — never removed
 // -------------------------------------------------------
 
 const WORK_ITEMS_SOURCE = [
@@ -64,8 +64,8 @@ export const SHIVA = {
   ],
   instagram: '@zhivahhhh',
   instagramUrl: 'https://www.instagram.com/zhivahhhh/',
-  email: '[Contact Email – To Be Added]',
-  emailUrl: 'mailto:',
+  email: 'Sivapriyan1495@gmail.com',
+  emailUrl: 'mailto:Sivapriyan1495@gmail.com',
   whatsapp: 'https://wa.me/917667769909',
 }
 
@@ -150,8 +150,8 @@ export const SHIVA_CONNECT = {
   cta: 'Follow on Instagram',
   ctaUrl: 'https://www.instagram.com/zhivahhhh/',
   emailLabel: 'For business enquiries and collaborations:',
-  email: '[Contact Email – To Be Added]',
-  emailUrl: 'mailto:',
+  email: 'Sivapriyan1495@gmail.com',
+  emailUrl: 'mailto:Sivapriyan1495@gmail.com',
 }
 
 // -------------------------------------------------------

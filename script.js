@@ -89,7 +89,7 @@ function openLightbox(videoSrc, posterSrc) {
 }
 
 grid.addEventListener('click', (e) => {
-    const item = e.closest('.work-item');
+    const item = e.target.closest('.work-item');
     if (!item) return;
     e.preventDefault();
     e.stopPropagation();

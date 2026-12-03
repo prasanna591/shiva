@@ -62,6 +62,7 @@ export default function VideoLightbox({ isOpen, onClose, videoSrc, posterSrc }) 
         <video
           controls
           autoPlay
+          muted
           playsInline
           poster={posterSrc}
           src={videoSrc}

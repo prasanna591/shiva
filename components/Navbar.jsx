@@ -8,7 +8,7 @@ const NAV_LINKS = [
   { name: 'Home', href: '#home' },
   { name: 'About', href: '#about-me' },
   { name: 'Journey', href: '#digital-journey' },
-  { name: 'Content', href: '#content-creation' },
+  { name: 'Content', href: '#work' },
   { name: 'Featured', href: '#featured-content' },
   { name: 'Collaborate', href: '#brand-collaborations' },
   { name: 'Connect', href: '#connect-with-me' },
@@ -49,13 +49,13 @@ export default function Navbar() {
         </Link>
         <div className="desktop-nav">
           {NAV_LINKS.map((link) => (
-            <a key={link.name} href={link.href}>
-              {link.name}
-            </a>
+            <Link key={link.name} href={link.href} passHref legacyBehavior>
+              <a>{link.name}</a>
+            </Link>
           ))}
-          <a href="#connect" className="nav-cta">
-            Connect
-          </a>
+          <Link href="#connect" passHref legacyBehavior>
+            <a className="nav-cta">Connect</a>
+          </Link>
         </div>
         <button
           onClick={() => setIsOpen((open) => !open)}
@@ -74,13 +74,19 @@ export default function Navbar() {
       </div>
       <div id="mobile-menu" className={`mobile-menu ${isOpen ? 'open' : ''}`}>
         {NAV_LINKS.map((link) => (
-          <a key={link.name} href={link.href} onClick={() => setIsOpen(false)}>
-            {link.name}
-          </a>
+          <Link
+            key={link.name}
+            href={link.href}
+            passHref
+            legacyBehavior
+            onClick={() => setIsOpen(false)}
+          >
+            <a>{link.name}</a>
+          </Link>
         ))}
-        <a href="#connect" className="mobile-cta" onClick={() => setIsOpen(false)}>
-          Connect
-        </a>
+        <Link href="#connect" passHref legacyBehavior onClick={() => setIsOpen(false)}>
+          <a className="mobile-cta">Connect</a>
+        </Link>
       </div>
       <div className="scroll-progress" aria-hidden="true"><span className="scroll-progress__bar" /></div>
     </nav>

@@ -6,14 +6,13 @@ import Hero from '../components/Hero'
 import Ticker from '../components/Ticker'
 import Work from '../components/Work'
 import Services from '../components/Services'
-import About from '../components/About'
-import Contact from '../components/Contact'
-import Footer from '../components/Footer'
 import WhatsAppFloat from '../components/WhatsAppFloat'
 import VideoLightbox from '../components/VideoLightbox'
 import MotionProvider from '../components/MotionProvider'
 import CursorFX from '../components/CursorFX'
-import { SHIVA, SHIVA_ABOUT, SHIVA_JOURNEY, SHIVA_FEATURED, SHIVA_PERFORMANCE, SHIVA_COLLABS, SHIVA_CONNECT, SHIVA_IMAGES, SHIVA_PLANS } from '../data/content'
+import Contact from '../components/Contact'
+import Footer from '../components/Footer'
+import { SHIVA, SHIVA_ABOUT, SHIVA_JOURNEY, SHIVA_FEATURED, SHIVA_COLLABS, SHIVA_CONNECT, SHIVA_IMAGES, SHIVA_PLANS } from '../data/content'
 
 const TITLE = 'SHIVA — Digital Creator Portfolio'
 const DESCRIPTION =
@@ -90,7 +89,7 @@ export default function Home() {
           </div>
           <div className="reel-grid">
             {SHIVA_FEATURED.reels.map((reel, i) => (
-              <div key={reel.views} className="reel-card">
+              <div key={i} className="reel-card">
                 <span className="reel-views">{reel.views}</span>
               </div>
             ))}
@@ -99,40 +98,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --- Shiva: Performance & Reach --- */}
-      <section id="performance" className="section performance-section" aria-labelledby="performance-heading">
-        <div className="container">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <h2 id="performance-heading" data-wipe>{SHIVA_PERFORMANCE.heading}</h2>
-              <p>{SHIVA_PERFORMANCE.intro}</p>
-            </div>
-          </div>
-          <div className="perf-metrics">
-            {SHIVA_PERFORMANCE.metrics.map((m, i) => (
-              <div key={m.label} className="perf-stat" style={{ '--stat-color': `var(--signal-${['red','yellow','cyan','blue'][i % 4]})` }}>
-                <strong>{m.value}</strong>
-                <span>{m.label}</span>
-              </div>
-            ))}
-          </div>
-          <p className="perf-note">{SHIVA_PERFORMANCE.note}</p>
-          <div className="perf-distribution">
-            <h3>Content Distribution</h3>
-            <div className="dist-list">
-              {SHIVA_PERFORMANCE.distribution.map((d, i) => (
-                <div key={d.label} className="dist-item">
-                  <span className="dist-label">{d.label}</span>
-                  <span className="dist-value">{d.value}</span>
-                  <span className="dist-bar" style={{ '--dist-color': `var(--signal-${['red','yellow','cyan','blue'][i % 4]})` }} />
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* --- Shiva: Brand Collaborations --- */}
+{/* --- Shiva: Brand Collaborations --- */}
       <section id="brand-collaborations" className="section collab-section" aria-labelledby="collab-heading">
         <div className="container collab-inner">
           <div className="collab-copy">
@@ -142,7 +108,7 @@ export default function Home() {
           </div>
           <div className="collab-list">
             {SHIVA_COLLABS.opportunities.map((opp, i) => (
-              <div key={opp} className="collab-item">
+              <div key={i} className="collab-item">
                 <span className="collab-dot" style={{ background: `var(--signal-${['red','yellow','cyan','blue'][i % 4]})` }} />
                 {opp}
               </div>
@@ -162,16 +128,16 @@ export default function Home() {
             </div>
           </div>
           <div className="plan-grid">
-            {SHIVA_PLANS.map((plan) => (
-              <div key={plan.name} className={`plan-card ${plan.featured ? 'plan-featured' : ''}`}>
+            {SHIVA_PLANS.map((plan, i) => (
+              <div key={i} className={`plan-card ${plan.featured ? 'plan-featured' : ''}`}>
                 <div className="plan-head">
                   <span className="plan-name">{plan.name}</span>
                   {plan.featured && <span className="plan-badge">Recommended</span>}
                 </div>
                 <div className="plan-price">{plan.price}<span className="plan-period">{plan.period}</span></div>
                 <ul className="plan-list">
-                  {plan.items.map((item) => (
-                    <li key={item}>{item}</li>
+                  {plan.items.map((item, j) => (
+                    <li key={j}>{item}</li>
                   ))}
                 </ul>
                 <button className="btn btn-primary plan-cta" data-magnetic>Choose {plan.name}</button>

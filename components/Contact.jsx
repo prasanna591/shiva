@@ -33,7 +33,7 @@ export default function Contact() {
       <div className="container contact-inner">
         <Reveal className="contact-copy" x={-30}>
           <h2 id="contact-heading" data-wipe>Let&apos;s Work Together</h2>
-          <p>Ready to unfold your brand&apos;s potential? Send us a message.</p>
+          <p>Ready to work with SHIVA? Send us a message.</p>
           <div className="contact-details">
             <div className="contact-item"><span className="label">Location</span><span>India</span></div>
           </div>

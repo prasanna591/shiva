@@ -7,6 +7,11 @@ const nextConfig = {
   compress: true,
   poweredByHeader: false,
   basePath,
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [320, 420, 640, 768, 1024, 1280],
+    minimumCacheTTL: 60,
+  },
   ...(isGitHubPages
     ? {
         output: 'export',

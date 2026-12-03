@@ -10,8 +10,8 @@ export default function Footer() {
       </div>
       <div className="container">
         <div className="footer-top">
-          <Link href="/" className="logo footer-logo" aria-label="UNFOLD home">
-            <Image src={withBasePath('/logo.png')} alt="" width={596} height={144} />
+          <Link href="/" className="logo footer-logo" aria-label="SHIVA home">
+            <Image src={withBasePath('/logo.png')} alt="" width={596} height={144} loading="lazy" decoding="async" />
           </Link>
           <div className="footer-links">
             <a href="#work">Work</a>
@@ -20,10 +20,10 @@ export default function Footer() {
             <a href="#contact">Contact</a>
             <a href="#home">Back to top</a>
           </div>
-          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} UNFOLD Agency. All rights reserved.</p>
+          <p suppressHydrationWarning>&copy; {new Date().getFullYear()} SHIVA. All rights reserved.</p>
         </div>
         <div className="footer-meta">
-          <span>End of transmission / UNFOLD</span>
+          <span>End of transmission / SHIVA</span>
           <span>Made for the feed</span>
         </div>
       </div>
